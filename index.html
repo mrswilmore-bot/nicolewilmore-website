@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nicole Wilmore — Learning Strategy, Talent Development, Change Management</title>
+<meta name="description" content="Nicole Wilmore — Learning Strategy · Talent Development · Change Management">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --ink: #17181A;
+    --paper: #F5F3EE;
+    --mist: #706C63;
+    --mist-on-ink: #B7B3A8;
+    --line: #DAD5C8;
+    --line-on-ink: #38393B;
+    --accent: #B5652B;
+    --accent-light: #D98F52;
+
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    --gutter: clamp(24px, 6vw, 96px);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  body{
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; }
+
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  .on-ink{ background: var(--ink); color: var(--paper); }
+
+  /* ---------- Nav ---------- */
+
+  .nav{
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 26px var(--gutter);
+    mix-blend-mode: difference;
+  }
+
+  .nav__name, .nav__links a, .nav__toggle{ color: #fff; }
+
+  .nav__name{
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+  }
+
+  .nav__links{
+    display: flex;
+    gap: clamp(18px, 3vw, 40px);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav__links a{
+    text-decoration: none;
+    font-size: 0.92rem;
+    position: relative;
+    padding-bottom: 3px;
+  }
+
+  .nav__links a::after{
+    content: "";
+    position: absolute;
+    left: 0; right: 100%; bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transition: right 0.25s ease;
+  }
+
+  .nav__links a:hover::after, .nav__links a:focus-visible::after{ right: 0; }
+
+  .nav__toggle{
+    display: none;
+    background: none;
+    border: none;
+    font-family: var(--sans);
+    font-size: 0.92rem;
+    cursor: pointer;
+    padding: 6px;
+  }
+
+  @media (max-width: 700px){
+    .nav{ mix-blend-mode: normal; background: transparent; transition: background 0.2s ease; }
+    .nav__name, .nav__toggle{ color: #fff; mix-blend-mode: difference; position: relative; z-index: 2; }
+
+    .nav__links{
+      position: fixed;
+      inset: 0 0 auto 0;
+      padding: 90px var(--gutter) 30px;
+      background: var(--paper);
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      transform: translateY(-12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav__links.is-open{ opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+    .nav__links a{ color: var(--ink); display: block; padding: 16px 0; font-size: 1.1rem; width: 100%; border-bottom: 1px solid var(--line); }
+
+    .nav__toggle{ display: block; }
+  }
+
+  /* ---------- Shared section scaffolding ---------- */
+
+  section{ position: relative; padding: clamp(70px, 14vh, 160px) var(--gutter); overflow: hidden; }
+
+  .section-head{
+    display: grid;
+    grid-template-columns: minmax(70px, 120px) 1fr;
+    align-items: start;
+    margin-bottom: clamp(40px, 7vh, 88px);
+  }
+
+  .section-num{
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 1;
+    color: var(--accent);
+    opacity: 0.28;
+  }
+
+  .on-ink .section-num{ color: var(--accent-light); opacity: 0.35; }
+
+  .section-title{
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    margin: 14px 0 0;
+    color: var(--mist);
+  }
+
+  .on-ink .section-title{ color: var(--mist-on-ink); }
+
+  .rule{
+    height: 1px;
+    background: var(--line);
+    border: none;
+    margin: 0;
+  }
+
+  .rule--right{ width: 60%; margin-left: auto; }
+  .rule--left{ width: 45%; }
+
+  [data-reveal]{
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  [data-reveal].is-visible{ opacity: 1; transform: translateY(0); }
+
+  /* ---------- Hero ---------- */
+
+  .hero{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: clamp(120px, 20vh, 200px);
+  }
+
+  .hero__name{
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(3.4rem, 12vw, 9.5rem);
+    line-height: 0.92;
+    margin: 0 0 clamp(50px, 9vh, 100px);
+    letter-spacing: -0.015em;
+  }
+
+  .hero__name span{ display: block; }
+  .hero__name .last{ margin-left: clamp(10vw, 18vw, 26vw); color: var(--accent-light); }
+
+  .hero__meta{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 44px;
+    max-width: 1100px;
+  }
+
+  .hero__rule{
+    border: none;
+    height: 1px;
+    width: 48px;
+    background: var(--line-on-ink);
+    margin: 0 0 18px;
+  }
+
+  .hero__label{
+    display: block;
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+    color: var(--mist-on-ink);
+    margin: 0 0 14px;
+  }
+
+  .hero__role{
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    color: var(--mist-on-ink);
+    margin: 0;
+    max-width: 320px;
+    letter-spacing: 0.01em;
+  }
+
+  .hero__quote-block{ max-width: 440px; }
+
+  .hero__intro{
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.1rem, 1.7vw, 1.4rem);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  @media (min-width: 701px){
+    .hero__meta{ grid-template-columns: 1fr 1fr; align-items: end; }
+    .hero__quote-block{ margin-left: auto; text-align: right; }
+    .hero__quote-block .hero__rule{ margin-left: auto; margin-right: 0; }
+  }
+
+  @media (max-width: 700px){
+    .hero__name .last{ margin-left: 12vw; }
+
+    .hero{
+      min-height: auto;
+      padding-top: clamp(90px, 16vh, 140px);
+      padding-bottom: clamp(48px, 8vh, 80px);
+    }
+
+    .hero__role{ max-width: none; }
+  }
+
+  /* ---------- About ---------- */
+
+  .about__grid{
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .about__text{
+    max-width: 640px;
+    margin-left: clamp(0px, 14vw, 220px);
+  }
+
+  .about__text p{
+    font-size: 1.12rem;
+    line-height: 1.8;
+    margin: 0;
+  }
+
+  .about__text .lead{
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    font-weight: 400;
+    line-height: 1.35;
+    margin: 0 0 28px;
+  }
+
+  /* ---------- Focus ---------- */
+
+  .focus-item{
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: clamp(20px, 5vw, 60px);
+    padding: clamp(28px, 5vh, 44px) 0;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+
+  .focus-item:first-child{ border-top: 1px solid var(--line); }
+
+  .focus-item__num{
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: 1.4rem;
+    color: var(--mist);
+    transition: color 0.25s ease;
+  }
+
+  .focus-item:hover .focus-item__num{ color: var(--accent); }
+
+  .focus-item__body{ max-width: 620px; }
+
+  .focus-item__name{
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+    font-weight: 400;
+    margin: 0 0 10px;
+  }
+
+  .focus-item__desc{ color: var(--mist); margin: 0; max-width: 46ch; }
+
+  .focus-item:nth-child(even) .focus-item__body{ margin-left: clamp(0px, 8vw, 120px); }
+
+  @media (max-width: 700px){
+    .focus-item{ grid-template-columns: 44px 1fr; }
+    .focus-item:nth-child(even) .focus-item__body{ margin-left: 0; }
+  }
+
+  /* ---------- Experience ---------- */
+
+  .experience{ }
+
+  .experience__wrap{
+    position: relative;
+    max-width: 780px;
+    margin-left: clamp(0px, 10vw, 160px);
+  }
+
+  .experience__mark{
+    position: absolute;
+    top: -70px;
+    left: -30px;
+    font-family: var(--serif);
+    font-size: clamp(7rem, 18vw, 13rem);
+    color: var(--accent);
+    opacity: 0.14;
+    line-height: 1;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .experience p{
+    position: relative;
+    z-index: 1;
+    font-family: var(--serif);
+    font-size: clamp(1.4rem, 3vw, 2.1rem);
+    font-weight: 400;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .experience__link{
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    margin-top: 32px;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    color: var(--mist);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 3px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .experience__link:hover, .experience__link:focus-visible{
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* ---------- Connect ---------- */
+
+  .connect__grid{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .connect__lede{
+    color: var(--mist-on-ink);
+    margin: 0;
+    max-width: 40ch;
+    font-size: 1.05rem;
+  }
+
+  .connect__links{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    margin-left: auto;
+  }
+
+  .connect__links li + li{ margin-top: 18px; }
+
+  .connect__links a{
+    display: inline-block;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.7rem, 4vw, 2.8rem);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-on-ink);
+    padding-bottom: 6px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .connect__links a:hover, .connect__links a:focus-visible{
+    color: var(--accent-light);
+    border-color: var(--accent-light);
+  }
+
+  .sr-only{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (min-width: 701px){
+    .connect__grid{ grid-template-columns: 1fr 1fr; align-items: end; }
+  }
+
+  /* ---------- Footer ---------- */
+
+  footer{
+    padding: 30px var(--gutter) 44px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--mist-on-ink);
+    font-size: 0.85rem;
+  }
+
+</style>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <a class="nav__name" href="#top">Nicole Wilmore</a>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <ul class="nav__links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#focus">Focus</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#connect">Connect</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <section class="hero on-ink" id="top">
+      <h1 class="hero__name">
+        <span class="first">Nicole</span>
+        <span class="last">Wilmore</span>
+      </h1>
+      <div class="hero__meta">
+        <div class="hero__role-block">
+          <span class="hero__label">Focus</span>
+          <hr class="hero__rule">
+          <p class="hero__role">Learning Strategy · Talent Development · Change Management · AI &amp; Future of Work</p>
+        </div>
+        <div class="hero__quote-block">
+          <hr class="hero__rule">
+          <p class="hero__intro">&ldquo;I build learning and people strategies that help organizations grow, change, and perform.&rdquo;</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-head" data-reveal>
+        <span class="section-num">01</span>
+        <h2 class="section-title">About</h2>
+      </div>
+      <div class="about__grid">
+        <div class="about__text" data-reveal>
+          <p class="lead">For more than a decade, I&rsquo;ve helped organizations build capability through learning — across customer service, sales, product, technical, DEI, and people-focused work.</p>
+          <p>My work has evolved from designing individual learning experiences to thinking more broadly about the systems around them — talent development, organizational capability, change, and the conditions that help people perform. I&rsquo;m especially interested in how AI can make learning more useful, accessible, and connected to the way people actually work.</p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule rule--right">
+
+    <section id="focus">
+      <div class="section-head" data-reveal>
+        <span class="section-num">02</span>
+        <h2 class="section-title">Areas of focus</h2>
+      </div>
+      <div class="focus-list">
+        <div class="focus-item">
+          <span class="focus-item__num">01</span>
+          <div class="focus-item__body">
+            <p class="focus-item__name">Learning Strategy</p>
+            <p class="focus-item__desc">Connecting learning investments to business priorities and the capabilities organizations need next.</p>
+          </div>
+        </div>
+        <div class="focus-item">
+          <span class="focus-item__num">02</span>
+          <div class="focus-item__body">
+            <p class="focus-item__name">Talent Development</p>
+            <p class="focus-item__desc">Creating opportunities and experiences that help people grow, contribute, and prepare for what's next.</p>
+          </div>
+        </div>
+        <div class="focus-item">
+          <span class="focus-item__num">03</span>
+          <div class="focus-item__body">
+            <p class="focus-item__name">Change Management</p>
+            <p class="focus-item__desc">Helping people navigate change with the clarity, support, and capability they need to move forward.</p>
+          </div>
+        </div>
+        <div class="focus-item">
+          <span class="focus-item__num">04</span>
+          <div class="focus-item__body">
+            <p class="focus-item__name">AI &amp; Future of Work</p>
+            <p class="focus-item__desc">Exploring practical ways AI can improve how people learn, work, and build capability.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule rule--left">
+
+    <section class="experience" id="experience">
+      <div class="section-head" data-reveal>
+        <span class="section-num">03</span>
+        <h2 class="section-title">Experience</h2>
+      </div>
+      <div class="experience__wrap" data-reveal>
+        <span class="experience__mark" aria-hidden="true">&rdquo;</span>
+        <p>I&rsquo;ve built my career across learning, talent, technology, product, sales, and people-focused work — always at the intersection of what people need and what the business needs next.</p>
+        <a class="experience__link" href="https://nicolewilmore.s3.us-east-2.amazonaws.com/Nicole_Wilmore_Resume_2025.pdf" target="_blank" rel="noopener">View résumé ↗</a>
+      </div>
+    </section>
+
+  </main>
+
+  <section class="connect on-ink" id="connect">
+    <div class="section-head" data-reveal>
+      <span class="section-num">04</span>
+      <h2 class="section-title">Connect</h2>
+    </div>
+    <div class="connect__grid" data-reveal>
+      <p class="connect__lede">Good ideas often start with a conversation. Let&rsquo;s connect.</p>
+      <ul class="connect__links">
+        <li><a href="https://www.linkedin.com/in/nicole-wilmore-ms-pmp-43077710" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="mailto:mrswilmore@gmail.com">Email</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <span>Nicole Wilmore</span>
+    <span>Learning Strategy · Talent Development · Change Management</span>
+  </footer>
+
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      navToggle.textContent = isOpen ? 'Close' : 'Menu';
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.textContent = 'Menu';
+      });
+    });
+
+    const revealEls = document.querySelectorAll('[data-reveal]');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    revealEls.forEach(el => io.observe(el));
+  </script>
+
+</body>
+</html>
