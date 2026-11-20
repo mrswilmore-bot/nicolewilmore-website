@@ -333,7 +333,7 @@
 
   .focus-item__desc{ color: var(--mist); margin: 0; max-width: 46ch; }
 
-  .focus-item:nth-child(even) .focus-item__body{ margin-left: clamp(0px, 8vw, 120px); }
+  .focus-item__body{ margin-left: 0; }
 
   @media (max-width: 700px){
     .focus-item{ grid-template-columns: 44px 1fr; }
@@ -391,6 +391,14 @@
     color: var(--accent);
     border-color: var(--accent);
   }
+
+
+  /* ---------- Work sample ---------- */
+  .sample__wrap{ max-width: 780px; margin-left: clamp(0px, 10vw, 160px); }
+  .sample__title{ font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.25; margin: 0 0 14px; }
+  .sample__desc{ color: var(--mist); max-width: 58ch; margin: 0 0 24px; }
+  .sample__link{ display: inline-block; font-size: 0.95rem; text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 4px; color: var(--accent); }
+  .sample__link:hover, .sample__link:focus-visible{ color: var(--ink); border-color: var(--ink); }
 
   /* ---------- Connect ---------- */
 
@@ -471,6 +479,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="#focus">Focus</a></li>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#work-sample">Work Sample</a></li>
       <li><a href="#connect">Connect</a></li>
     </ul>
   </nav>
@@ -561,11 +570,25 @@
       </div>
     </section>
 
+    <hr class="rule rule--right">
+
+    <section id="work-sample">
+      <div class="section-head" data-reveal>
+        <span class="section-num">04</span>
+        <h2 class="section-title">Work Sample</h2>
+      </div>
+      <div class="sample__wrap" data-reveal>
+        <h3 class="sample__title">Breaking Silos</h3>
+        <p class="sample__desc">Empathetic Communication &amp; Collaboration at Work — an interactive Articulate Rise 360 learning experience featuring workplace scenarios and knowledge checks.</p>
+        <a class="sample__link" href="https://nicolewilmore.s3.us-east-2.amazonaws.com/Breaking+Down+Silos/breaking-silos-empathetic-communication-collaboration-at-work-raw-6aEwo2aw/content/index.html#/" target="_blank" rel="noopener">View Interactive Course ↗</a>
+      </div>
+    </section>
+
   </main>
 
   <section class="connect on-ink" id="connect">
     <div class="section-head" data-reveal>
-      <span class="section-num">04</span>
+      <span class="section-num">05</span>
       <h2 class="section-title">Connect</h2>
     </div>
     <div class="connect__grid" data-reveal>
